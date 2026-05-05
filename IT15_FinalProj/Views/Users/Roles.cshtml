@@ -1,0 +1,124 @@
+@model IEnumerable<IT15_FinalProj.Models.Role>
+@{ Layout = "_Layout"; ViewData["Title"] = "Role Management"; }
+
+<div class="page-header">
+  <h2><i class="fas fa-shield-halved"></i> Role Management</h2>
+  <a asp-action="CreateRole" class="btn btn-primary"><i class="fas fa-plus"></i> Create Role</a>
+</div>
+
+<!-- Role Statistics -->
+<div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+  <div class="stat-card purple">
+    <div class="stat-icon purple"><i class="fas fa-shield-halved"></i></div>
+    <div>
+      <div class="stat-value">@Model.Count()</div>
+      <div class="stat-label">Total Roles</div>
+    </div>
+  </div>
+  <div class="stat-card cyan">
+    <div class="stat-icon cyan"><i class="fas fa-users"></i></div>
+    <div>
+      <div class="stat-value">@Model.Sum(r => r.Users.Count)</div>
+      <div class="stat-label">Total Users</div>
+    </div>
+  </div>
+</div>
+
+<!-- Roles Table -->
+<div class="card">
+  <div class="card-header">
+    <h3><i class="fas fa-table"></i> System Roles</h3>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Role ID</th>
+          <th>Role Name</th>
+          <th>Description</th>
+          <th>Users Count</th>
+          <th>Users</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (!Model.Any())
+        {
+          <tr><td colspan="5"><div class="empty-state"><i class="fas fa-shield-halved"></i><p>No roles found</p></div></td></tr>
+        }
+        @foreach (var role in Model.OrderBy(r => r.RoleId))
+        {
+          <tr>
+            <td><strong>#@role.RoleId</strong></td>
+            <td>
+              <span class="badge badge-primary" style="font-size:13px;">
+                <i class="fas fa-shield-halved"></i> @role.RoleName
+              </span>
+            </td>
+            <td>@role.Description</td>
+            <td>
+              <span class="badge badge-secondary">@role.Users.Count users</span>
+            </td>
+            <td>
+              @if (role.Users.Any())
+              {
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  @foreach (var user in role.Users.Take(5))
+                  {
+                    <span class="badge badge-outline" style="font-size:11px;">@user.FullName</span>
+                  }
+                  @if (role.Users.Count > 5)
+                  {
+                    <span class="badge badge-outline" style="font-size:11px;">+@(role.Users.Count - 5) more</span>
+                  }
+                </div>
+              }
+              else
+              {
+                <span style="color:var(--text-muted);font-size:12px;">No users assigned</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Role Descriptions -->
+<div class="card" style="margin-top:20px;">
+  <div class="card-header">
+    <h3><i class="fas fa-info-circle"></i> Role Descriptions & Permissions</h3>
+  </div>
+  <div class="card-body">
+    <div style="display:grid;gap:12px;">
+      <div style="padding:16px;background:var(--bg-secondary);border-radius:8px;border-left:4px solid var(--danger);">
+        <strong style="color:var(--danger);"><i class="fas fa-crown"></i> Super Admin</strong>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Full system access with all privileges. Can manage users, roles, projects, and system settings.</p>
+      </div>
+      <div style="padding:16px;background:var(--bg-secondary);border-radius:8px;border-left:4px solid var(--warning);">
+        <strong style="color:var(--warning);"><i class="fas fa-database"></i> System Admin</strong>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Database and system management. Can perform backups, maintenance, and technical operations.</p>
+      </div>
+      <div style="padding:16px;background:var(--bg-secondary);border-radius:8px;border-left:4px solid var(--primary);">
+        <strong style="color:var(--primary);"><i class="fas fa-user-tie"></i> Project Manager</strong>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Manages projects, assigns tasks, monitors progress, and generates reports.</p>
+      </div>
+      <div style="padding:16px;background:var(--bg-secondary);border-radius:8px;border-left:4px solid var(--success);">
+        <strong style="color:var(--success);"><i class="fas fa-money-bill-wave"></i> Finance Officer</strong>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Handles budget monitoring, expense tracking, and financial reporting.</p>
+      </div>
+      <div style="padding:16px;background:var(--bg-secondary);border-radius:8px;border-left:4px solid var(--secondary);">
+        <strong style="color:var(--secondary);"><i class="fas fa-users-gear"></i> Resource Manager</strong>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Manages team resources, assigns personnel to projects, and tracks availability.</p>
+      </div>
+      <div style="padding:16px;background:var(--bg-secondary);border-radius:8px;border-left:4px solid var(--purple);">
+        <strong style="color:var(--purple);"><i class="fas fa-user-check"></i> Team Lead</strong>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Assigns tasks to team members, monitors team progress, and provides guidance.</p>
+      </div>
+      <div style="padding:16px;background:var(--bg-secondary);border-radius:8px;border-left:4px solid var(--cyan);">
+        <strong style="color:var(--cyan);"><i class="fas fa-code"></i> Developer</strong>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Logs time, updates task status, and submits work outputs.</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+@model IT15_FinalProj.Models.TimeLog
+@{ Layout = "_Layout"; ViewData["Title"] = "Edit Time Log"; }
+<div class="page-header"><div><h2><i class="fas fa-pen" style="color:var(--warning);margin-right:10px;"></i>Edit Time Log</h2></div><a asp-action="Index" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back</a></div>
+<div class="card" style="max-width:580px;">
+  <div class="card-header"><h3>Update Log</h3></div>
+  <div class="card-body">
+    <form asp-action="Edit" method="post">
+      @Html.AntiForgeryToken()
+      <input type="hidden" asp-for="TimeLogId" />
+      <div class="form-group">
+        <label asp-for="TaskId">Task</label>
+        <select asp-for="TaskId" class="form-select" asp-items="ViewBag.Tasks"></select>
+      </div>
+      <div class="form-group">
+        <label asp-for="UserId">Team Member</label>
+        <select asp-for="UserId" class="form-select" asp-items="ViewBag.Users"></select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label asp-for="HoursWorked"></label><input asp-for="HoursWorked" class="form-control" type="number" step="0.5" min="0.5" /></div>
+        <div class="form-group"><label asp-for="LogDate"></label><input asp-for="LogDate" type="date" class="form-control" /></div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button type="submit" class="btn btn-warning"><i class="fas fa-save"></i> Update</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+@model IEnumerable<IT15_FinalProj.Models.TimeLog>
+@{ Layout = "_Layout"; ViewData["Title"] = "Time Tracking"; }
+<div class="page-header">
+  <div><h2><i class="fas fa-clock" style="color:var(--secondary);margin-right:10px;"></i>Time Tracking</h2><p>Log and monitor work hours per task</p></div>
+  <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus"></i> Log Time</a>
+</div>
+<div class="card">
+  <div class="card-header"><h3>All Time Logs</h3><span style="font-size:13px;color:var(--text-muted);">@Model.Count() record(s)</span></div>
+  <div class="table-wrapper">
+    <table>
+      <thead><tr><th>#</th><th>User</th><th>Task</th><th>Project</th><th>Hours Worked</th><th>Log Date</th><th>Actions</th></tr></thead>
+      <tbody>
+        @if (!Model.Any()) { <tr><td colspan="7"><div class="empty-state"><i class="fas fa-clock"></i><h3>No Time Logs</h3></div></td></tr> }
+        @foreach (var tl in Model)
+        {
+          <tr>
+            <td style="color:var(--text-muted);font-size:12px;">@tl.TimeLogId</td>
+            <td>@(tl.User?.FullName ?? "—")</td>
+            <td>@(tl.Task?.Title ?? "—")</td>
+            <td>@(tl.Task?.Project?.ProjectName ?? "—")</td>
+            <td><strong>@tl.HoursWorked hrs</strong></td>
+            <td>@tl.LogDate.ToString("MMM dd, yyyy")</td>
+            <td>
+              <div class="action-btns">
+                <a asp-action="Edit" asp-route-id="@tl.TimeLogId" class="btn btn-warning btn-sm"><i class="fas fa-pen"></i></a>
+                <a asp-action="Delete" asp-route-id="@tl.TimeLogId" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></a>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

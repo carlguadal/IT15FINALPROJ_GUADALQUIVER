@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@ViewData["Title"] – SYNCHRONO PRMS</title>
+  <meta name="description" content="SYNCHRONO – Project & Resource Management System" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="~/css/prms.css" asp-append-version="true" />
+  @RenderSection("Styles", required: false)
+</head>
+<body class="app-body">
+
+  @if (Context.Session.GetString("UserId") != null)
+  {
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="~/images/synchrono-logo.png" alt="SYNCHRONO" class="sidebar-logo-img" />
+      </div>
+
+      <div class="sidebar-user">
+        <div class="user-avatar">@(Context.Session.GetString("UserFullName")?[0].ToString().ToUpper() ?? "U")</div>
+        <div class="user-info">
+          <span class="user-name">@Context.Session.GetString("UserFullName")</span>
+          <span class="user-role">@Context.Session.GetString("RoleName")</span>
+        </div>
+      </div>
+
+      <ul class="sidebar-nav">
+        <li class="nav-section">MAIN</li>
+        <li>
+          <a asp-controller="Dashboard" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")">
+            <i class="fas fa-home"></i><span>Dashboard</span>
+          </a>
+        </li>
+
+        <li class="nav-section">MODULES</li>
+        
+        @{
+          var roleId = int.Parse(Context.Session.GetString("RoleId") ?? "0");
+        }
+
+        @if (IT15_FinalProj.Helpers.RolePermissions.CanAccessProjects(roleId))
+        {
+          <li>
+            <a asp-controller="Projects" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Projects" ? "active" : "")">
+              <i class="fas fa-diagram-project"></i><span>Projects</span>
+            </a>
+          </li>
+        }
+
+        @if (IT15_FinalProj.Helpers.RolePermissions.CanAccessTasks(roleId))
+        {
+          <li>
+            <a asp-controller="Tasks" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Tasks" ? "active" : "")">
+              <i class="fas fa-list-check"></i><span>Tasks & Progress</span>
+            </a>
+          </li>
+        }
+
+        @if (IT15_FinalProj.Helpers.RolePermissions.CanAccessResources(roleId))
+        {
+          <li>
+            <a asp-controller="Resources" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Resources" ? "active" : "")">
+              <i class="fas fa-users-gear"></i><span>Resources</span>
+            </a>
+          </li>
+        }
+
+        @if (IT15_FinalProj.Helpers.RolePermissions.CanAccessTimeLogs(roleId))
+        {
+          <li>
+            <a asp-controller="TimeLogs" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "TimeLogs" ? "active" : "")">
+              <i class="fas fa-clock"></i><span>Time Tracking</span>
+            </a>
+          </li>
+        }
+
+        @if (IT15_FinalProj.Helpers.RolePermissions.CanAccessBudgets(roleId))
+        {
+          <li>
+            <a asp-controller="Budgets" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Budgets" ? "active" : "")">
+              <i class="fas fa-coins"></i><span>Budget Monitor</span>
+            </a>
+          </li>
+        }
+
+        @if (IT15_FinalProj.Helpers.RolePermissions.CanAccessReports(roleId))
+        {
+          <li>
+            <a asp-controller="Reports" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Reports" ? "active" : "")">
+              <i class="fas fa-chart-bar"></i><span>Reports & Analytics</span>
+            </a>
+          </li>
+        }
+
+        @if (IT15_FinalProj.Helpers.RolePermissions.CanAccessUserManagement(roleId) || IT15_FinalProj.Helpers.RolePermissions.CanAccessRoleManagement(roleId))
+        {
+          <li class="nav-section">ADMIN</li>
+        }
+
+        @if (IT15_FinalProj.Helpers.RolePermissions.CanAccessUserManagement(roleId))
+        {
+          <li>
+            <a asp-controller="Users" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Users" && ViewContext.RouteData.Values["action"]?.ToString() != "Roles" ? "active" : "")">
+              <i class="fas fa-users"></i><span>User Management</span>
+            </a>
+          </li>
+        }
+
+        @if (IT15_FinalProj.Helpers.RolePermissions.CanAccessRoleManagement(roleId))
+        {
+          <li>
+            <a asp-controller="Users" asp-action="Roles" class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Roles" ? "active" : "")">
+              <i class="fas fa-shield-halved"></i><span>Role Management</span>
+            </a>
+          </li>
+        }
+
+        @* Archives and Audit Logs - Super Admin and System Admin only *@
+        @if (roleId == 1 || roleId == 2)
+        {
+          <li>
+            <a asp-controller="Archives" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Archives" ? "active" : "")">
+              <i class="fas fa-archive"></i><span>Archives</span>
+            </a>
+          </li>
+          <li>
+            <a asp-controller="AuditLogs" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "AuditLogs" ? "active" : "")">
+              <i class="fas fa-clipboard-list"></i><span>Audit Logs</span>
+            </a>
+          </li>
+        }
+      </ul>
+
+      <div class="sidebar-footer">
+        <a asp-controller="Auth" asp-action="Logout" class="logout-btn">
+          <i class="fas fa-right-from-bracket"></i><span>Logout</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="topbar-title">@ViewData["Title"]</div>
+        <div class="topbar-right">
+          <div class="topbar-date"><i class="fas fa-calendar"></i> @DateTime.Now.ToString("MMM dd, yyyy")</div>
+        </div>
+      </header>
+
+      <!-- Alert messages -->
+      <div class="alerts-container">
+        @if (TempData["Success"] != null)
+        {
+          <div class="alert alert-success">
+            <i class="fas fa-circle-check"></i> @TempData["Success"]
+            <button class="alert-close" onclick="this.parentElement.remove()"><i class="fas fa-xmark"></i></button>
+          </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+          <div class="alert alert-error">
+            <i class="fas fa-circle-exclamation"></i> @TempData["Error"]
+            <button class="alert-close" onclick="this.parentElement.remove()"><i class="fas fa-xmark"></i></button>
+          </div>
+        }
+      </div>
+
+      <main class="content-area">
+        @RenderBody()
+      </main>
+    </div>
+  }
+  else
+  {
+    @RenderBody()
+  }
+
+  <script src="~/lib/jquery/dist/jquery.min.js"></script>
+  <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+  <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+      document.querySelector('.main-wrapper').classList.toggle('expanded');
+    }
+    // Auto-dismiss alerts
+    setTimeout(() => {
+      document.querySelectorAll('.alert').forEach(a => a.remove());
+    }, 5000);
+  </script>
+  @RenderSection("Scripts", required: false)
+</body>
+</html>

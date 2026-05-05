@@ -1,0 +1,241 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Archives";
+    var currentType = ViewBag.CurrentType as string ?? "projects";
+    var projects = ViewBag.Projects as IEnumerable<IT15_FinalProj.Models.Project> ?? Enumerable.Empty<IT15_FinalProj.Models.Project>();
+    var tasks = ViewBag.Tasks as IEnumerable<IT15_FinalProj.Models.Task> ?? Enumerable.Empty<IT15_FinalProj.Models.Task>();
+    var users = ViewBag.Users as IEnumerable<IT15_FinalProj.Models.User> ?? Enumerable.Empty<IT15_FinalProj.Models.User>();
+    var resources = ViewBag.Resources as IEnumerable<IT15_FinalProj.Models.Resource> ?? Enumerable.Empty<IT15_FinalProj.Models.Resource>();
+}
+
+<div class="page-header">
+    <div>
+        <h2><i class="fas fa-archive" style="color:var(--primary);margin-right:10px;"></i>Archives</h2>
+        <p>View and restore archived items (Super Admin & System Admin only)</p>
+    </div>
+</div>
+
+<!-- Tabs -->
+<div class="card" style="margin-bottom:20px;">
+    <div style="display:flex;border-bottom:2px solid var(--border);padding:0;">
+        <a href="?type=projects" class="tab-link @(currentType == "projects" ? "active" : "")" style="padding:15px 25px;text-decoration:none;color:var(--text);border-bottom:3px solid @(currentType == "projects" ? "var(--primary)" : "transparent");font-weight:@(currentType == "projects" ? "600" : "400");">
+            <i class="fas fa-diagram-project"></i> Projects (@projects.Count())
+        </a>
+        <a href="?type=tasks" class="tab-link @(currentType == "tasks" ? "active" : "")" style="padding:15px 25px;text-decoration:none;color:var(--text);border-bottom:3px solid @(currentType == "tasks" ? "var(--primary)" : "transparent");font-weight:@(currentType == "tasks" ? "600" : "400");">
+            <i class="fas fa-list-check"></i> Tasks (@tasks.Count())
+        </a>
+        <a href="?type=users" class="tab-link @(currentType == "users" ? "active" : "")" style="padding:15px 25px;text-decoration:none;color:var(--text);border-bottom:3px solid @(currentType == "users" ? "var(--primary)" : "transparent");font-weight:@(currentType == "users" ? "600" : "400");">
+            <i class="fas fa-users"></i> Users (@users.Count())
+        </a>
+        <a href="?type=resources" class="tab-link @(currentType == "resources" ? "active" : "")" style="padding:15px 25px;text-decoration:none;color:var(--text);border-bottom:3px solid @(currentType == "resources" ? "var(--primary)" : "transparent");font-weight:@(currentType == "resources" ? "600" : "400");">
+            <i class="fas fa-users-gear"></i> Resources (@resources.Count())
+        </a>
+    </div>
+</div>
+
+<!-- Projects Tab -->
+@if (currentType == "projects")
+{
+    <div class="card">
+        <div class="card-header">
+            <h3>Archived Projects</h3>
+            <span style="font-size:13px;color:var(--text-muted);">@projects.Count() archived record(s)</span>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th><th>Project Name</th><th>Manager</th>
+                        <th>Start Date</th><th>End Date</th><th>Budget</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!projects.Any())
+                    {
+                        <tr><td colspan="7">
+                            <div class="empty-state">
+                                <i class="fas fa-archive"></i>
+                                <h3>No Archived Projects</h3>
+                                <p>Archived projects will appear here.</p>
+                            </div>
+                        </td></tr>
+                    }
+                    @foreach (var p in projects)
+                    {
+                        <tr style="opacity:0.7;">
+                            <td style="color:var(--text-muted);font-size:12px;">@p.ProjectId</td>
+                            <td><strong>@p.ProjectName</strong><br/><small style="color:var(--text-muted);">@p.Description</small></td>
+                            <td>@(p.ProjectManager?.FullName ?? "—")</td>
+                            <td>@(p.StartDate?.ToString("MMM dd, yyyy") ?? "—")</td>
+                            <td>@(p.EndDate?.ToString("MMM dd, yyyy") ?? "—")</td>
+                            <td>₱@p.Budget.ToString("N2")</td>
+                            <td>
+                                <form asp-action="RestoreProject" asp-route-id="@p.ProjectId" method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-success btn-sm" onclick="return confirm('Restore this project?')">
+                                        <i class="fas fa-undo"></i> Restore
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<!-- Tasks Tab -->
+@if (currentType == "tasks")
+{
+    <div class="card">
+        <div class="card-header">
+            <h3>Archived Tasks</h3>
+            <span style="font-size:13px;color:var(--text-muted);">@tasks.Count() archived record(s)</span>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th><th>Task Title</th><th>Project</th><th>Assigned To</th>
+                        <th>Priority</th><th>Due Date</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!tasks.Any())
+                    {
+                        <tr><td colspan="7">
+                            <div class="empty-state">
+                                <i class="fas fa-archive"></i>
+                                <h3>No Archived Tasks</h3>
+                                <p>Archived tasks will appear here.</p>
+                            </div>
+                        </td></tr>
+                    }
+                    @foreach (var t in tasks)
+                    {
+                        <tr style="opacity:0.7;">
+                            <td style="color:var(--text-muted);font-size:12px;">@t.TaskId</td>
+                            <td><strong>@t.Title</strong><br/><small style="color:var(--text-muted);">@t.Description</small></td>
+                            <td>@(t.Project?.ProjectName ?? "—")</td>
+                            <td>@(t.AssignedUser?.FullName ?? "—")</td>
+                            <td><span class="badge @(t.Priority == "High" ? "badge-danger" : t.Priority == "Medium" ? "badge-warning" : "badge-info")">@t.Priority</span></td>
+                            <td>@(t.DueDate?.ToString("MMM dd, yyyy") ?? "—")</td>
+                            <td>
+                                <form asp-action="RestoreTask" asp-route-id="@t.TaskId" method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-success btn-sm" onclick="return confirm('Restore this task?')">
+                                        <i class="fas fa-undo"></i> Restore
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<!-- Users Tab -->
+@if (currentType == "users")
+{
+    <div class="card">
+        <div class="card-header">
+            <h3>Archived Users</h3>
+            <span style="font-size:13px;color:var(--text-muted);">@users.Count() archived record(s)</span>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th><th>Name</th><th>Email</th><th>Username</th>
+                        <th>Role</th><th>Created</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!users.Any())
+                    {
+                        <tr><td colspan="7">
+                            <div class="empty-state">
+                                <i class="fas fa-archive"></i>
+                                <h3>No Archived Users</h3>
+                                <p>Archived users will appear here.</p>
+                            </div>
+                        </td></tr>
+                    }
+                    @foreach (var u in users)
+                    {
+                        <tr style="opacity:0.7;">
+                            <td style="color:var(--text-muted);font-size:12px;">@u.UserId</td>
+                            <td><strong>@u.FullName</strong></td>
+                            <td>@u.Email</td>
+                            <td>@u.UserName</td>
+                            <td><span class="badge badge-info">@(u.Role?.RoleName ?? "—")</span></td>
+                            <td>@u.CreatedAt.ToString("MMM dd, yyyy")</td>
+                            <td>
+                                <form asp-action="RestoreUser" asp-route-id="@u.UserId" method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-success btn-sm" onclick="return confirm('Restore this user?')">
+                                        <i class="fas fa-undo"></i> Restore
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<!-- Resources Tab -->
+@if (currentType == "resources")
+{
+    <div class="card">
+        <div class="card-header">
+            <h3>Archived Resources</h3>
+            <span style="font-size:13px;color:var(--text-muted);">@resources.Count() archived record(s)</span>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th><th>Resource Name</th><th>Skill Set</th>
+                        <th>Availability</th><th>Workload</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!resources.Any())
+                    {
+                        <tr><td colspan="6">
+                            <div class="empty-state">
+                                <i class="fas fa-archive"></i>
+                                <h3>No Archived Resources</h3>
+                                <p>Archived resources will appear here.</p>
+                            </div>
+                        </td></tr>
+                    }
+                    @foreach (var r in resources)
+                    {
+                        <tr style="opacity:0.7;">
+                            <td style="color:var(--text-muted);font-size:12px;">@r.ResourceId</td>
+                            <td><strong>@(r.User?.FullName ?? "—")</strong></td>
+                            <td>@(r.SkillSet ?? "—")</td>
+                            <td><span class="badge @(r.AvailabilityStatus == "Available" ? "badge-success" : "badge-warning")">@r.AvailabilityStatus</span></td>
+                            <td>@r.Workload%</td>
+                            <td>
+                                <form asp-action="RestoreResource" asp-route-id="@r.ResourceId" method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-success btn-sm" onclick="return confirm('Restore this resource?')">
+                                        <i class="fas fa-undo"></i> Restore
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

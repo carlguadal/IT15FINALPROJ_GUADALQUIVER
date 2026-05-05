@@ -1,0 +1,58 @@
+@model IEnumerable<IT15_FinalProj.Models.Project>
+@{ Layout = "_Layout"; ViewData["Title"] = "Projects"; }
+
+<div class="page-header">
+  <div>
+    <h2><i class="fas fa-diagram-project" style="color:var(--primary);margin-right:10px;"></i>Project Planning</h2>
+    <p>Manage and monitor all projects</p>
+  </div>
+  <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus"></i> New Project</a>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>All Projects</h3>
+    <span style="font-size:13px;color:var(--text-muted);">@Model.Count() record(s)</span>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Project Name</th><th>Manager</th>
+          <th>Start Date</th><th>End Date</th><th>Budget</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (!Model.Any())
+        {
+          <tr><td colspan="8">
+            <div class="empty-state">
+              <i class="fas fa-folder-open"></i>
+              <h3>No Projects Found</h3>
+              <p>Click "New Project" to get started.</p>
+            </div>
+          </td></tr>
+        }
+        @foreach (var p in Model)
+        {
+          <tr>
+            <td style="color:var(--text-muted);font-size:12px;">@p.ProjectId</td>
+            <td><strong>@p.ProjectName</strong><br/><small style="color:var(--text-muted);">@p.Description</small></td>
+            <td>@(p.ProjectManager?.FullName ?? "—")</td>
+            <td>@(p.StartDate?.ToString("MMM dd, yyyy") ?? "—")</td>
+            <td>@(p.EndDate?.ToString("MMM dd, yyyy") ?? "—")</td>
+            <td>₱@p.Budget.ToString("N2")</td>
+            <td><span class="badge @(p.Status == "Completed" ? "badge-success" : p.Status == "Ongoing" ? "badge-primary" : "badge-warning")">@p.Status</span></td>
+            <td>
+              <div class="action-btns">
+                <a asp-action="Details" asp-route-id="@p.ProjectId" class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></a>
+                <a asp-action="Edit" asp-route-id="@p.ProjectId" class="btn btn-warning btn-sm"><i class="fas fa-pen"></i></a>
+                <a asp-action="Delete" asp-route-id="@p.ProjectId" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></a>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

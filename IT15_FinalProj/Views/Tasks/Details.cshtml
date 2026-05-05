@@ -1,0 +1,42 @@
+@model IT15_FinalProj.Models.Task
+@{ Layout = "_Layout"; ViewData["Title"] = "Task Details"; }
+
+<div class="page-header">
+  <div><h2><i class="fas fa-list-check" style="color:var(--success);margin-right:10px;"></i>@Model.Title</h2><p>Task Details</p></div>
+  <div style="display:flex;gap:10px;">
+    <a asp-action="Edit" asp-route-id="@Model.TaskId" class="btn btn-warning"><i class="fas fa-pen"></i> Edit</a>
+    <a asp-action="Index" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back</a>
+  </div>
+</div>
+
+<div class="detail-grid" style="margin-bottom:20px;">
+  <div class="card">
+    <div class="card-header"><h3>Task Info</h3></div>
+    <div class="card-body">
+      <div class="detail-item"><label>Title</label><span>@Model.Title</span></div>
+      <div class="detail-item"><label>Project</label><span>@(Model.Project?.ProjectName ?? "—")</span></div>
+      <div class="detail-item"><label>Assigned To</label><span>@(Model.AssignedUser?.FullName ?? "—")</span></div>
+      <div class="detail-item"><label>Description</label><span>@(Model.Description ?? "—")</span></div>
+      <div class="detail-item"><label>Priority</label><span class="badge @(Model.Priority=="High"?"badge-danger":Model.Priority=="Medium"?"badge-warning":"badge-secondary")">@Model.Priority</span></div>
+      <div class="detail-item"><label>Status</label><span class="badge @(Model.Status=="Done"?"badge-success":Model.Status=="In Progress"?"badge-primary":"badge-warning")">@Model.Status</span></div>
+      <div class="detail-item"><label>Start Date</label><span>@(Model.StartDate?.ToString("MMMM dd, yyyy") ?? "—")</span></div>
+      <div class="detail-item"><label>Due Date</label><span>@(Model.DueDate?.ToString("MMMM dd, yyyy") ?? "—")</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Time Logs (@Model.TimeLogs.Count)</h3><a asp-controller="TimeLogs" asp-action="Create" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Log Time</a></div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>User</th><th>Hours</th><th>Date</th></tr></thead>
+        <tbody>
+          @foreach (var tl in Model.TimeLogs)
+          {
+            <tr><td>@(tl.User?.FullName ?? "—")</td><td>@tl.HoursWorked hrs</td><td>@tl.LogDate.ToString("MMM dd, yyyy")</td></tr>
+          }
+          @if (!Model.TimeLogs.Any()) { <tr><td colspan="3" style="text-align:center;color:var(--text-muted);">No time logs.</td></tr> }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

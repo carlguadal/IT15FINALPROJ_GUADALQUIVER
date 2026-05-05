@@ -1,0 +1,84 @@
+@model IT15_FinalProj.Models.Report
+@{ Layout = "_Layout"; ViewData["Title"] = "Generate Report"; }
+
+<div class="page-header">
+  <h2><i class="fas fa-chart-bar"></i> Generate Report</h2>
+  <a asp-action="Index" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to List</a>
+</div>
+
+<div class="form-container">
+  <div class="card">
+    <div class="card-header">
+      <h3><i class="fas fa-plus"></i> Report Configuration</h3>
+    </div>
+    <div class="card-body">
+      <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <div class="form-group">
+          <label asp-for="ProjectId">Project</label>
+          <select asp-for="ProjectId" asp-items="ViewBag.Projects" class="form-control">
+            <option value="">-- Select Project --</option>
+          </select>
+          <span asp-validation-for="ProjectId" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label asp-for="ReportType">Report Type</label>
+          <select asp-for="ReportType" class="form-control">
+            <option value="">-- Select Report Type --</option>
+            <option value="1">Project Summary Report</option>
+            <option value="2">Task Progress Report</option>
+            <option value="3">Budget & Expense Report</option>
+            <option value="4">Time Log Report</option>
+            <option value="5">Resource Utilization Report</option>
+          </select>
+          <span asp-validation-for="ReportType" class="field-validation-error"></span>
+        </div>
+
+        <div class="alert alert-info">
+          <i class="fas fa-info-circle"></i> The report will be generated based on current project data and saved for future reference.
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary"><i class="fas fa-file-alt"></i> Generate Report</button>
+          <a asp-action="Index" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Report Type Descriptions -->
+  <div class="card" style="margin-top:20px;">
+    <div class="card-header">
+      <h3><i class="fas fa-info-circle"></i> Report Type Descriptions</h3>
+    </div>
+    <div class="card-body">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="padding:12px;background:var(--bg-secondary);border-radius:8px;">
+          <strong style="color:var(--primary);">Project Summary Report</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Overview of project status, timeline, budget, and key metrics</p>
+        </div>
+        <div style="padding:12px;background:var(--bg-secondary);border-radius:8px;">
+          <strong style="color:var(--success);">Task Progress Report</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Detailed breakdown of task completion, pending items, and progress tracking</p>
+        </div>
+        <div style="padding:12px;background:var(--bg-secondary);border-radius:8px;">
+          <strong style="color:var(--warning);">Budget & Expense Report</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Financial analysis including budget allocation, expenses, and utilization</p>
+        </div>
+        <div style="padding:12px;background:var(--bg-secondary);border-radius:8px;">
+          <strong style="color:var(--secondary);">Time Log Report</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Time tracking summary showing hours logged by team members</p>
+        </div>
+        <div style="padding:12px;background:var(--bg-secondary);border-radius:8px;">
+          <strong style="color:var(--purple);">Resource Utilization Report</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Resource allocation, availability, and workload distribution analysis</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }

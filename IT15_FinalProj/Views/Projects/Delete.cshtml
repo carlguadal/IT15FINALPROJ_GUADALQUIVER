@@ -1,0 +1,21 @@
+@model IT15_FinalProj.Models.Project
+@{ Layout = "_Layout"; ViewData["Title"] = "Delete Project"; }
+
+<div class="page-header">
+  <h2><i class="fas fa-trash" style="color:var(--danger);margin-right:10px;"></i>Delete Project</h2>
+</div>
+<div class="card" style="max-width:540px;">
+  <div class="card-header"><h3 style="color:var(--danger);">Confirm Deletion</h3></div>
+  <div class="card-body">
+    <p style="color:var(--text-muted);margin-bottom:20px;">Are you sure you want to delete <strong style="color:var(--text);">@Model.ProjectName</strong>? This action cannot be undone and will remove all related tasks and resources.</p>
+    <div class="detail-item"><label>Manager</label><span>@(Model.ProjectManager?.FullName ?? "—")</span></div>
+    <div class="detail-item"><label>Status</label><span>@Model.Status</span></div>
+    <div class="detail-item"><label>Budget</label><span>₱@Model.Budget.ToString("N2")</span></div>
+    <form asp-action="Delete" method="post" style="display:flex;gap:12px;margin-top:20px;">
+      @Html.AntiForgeryToken()
+      <input type="hidden" asp-for="ProjectId" />
+      <button type="submit" class="btn btn-danger"><i class="fas fa-trash"></i> Yes, Delete</button>
+      <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>

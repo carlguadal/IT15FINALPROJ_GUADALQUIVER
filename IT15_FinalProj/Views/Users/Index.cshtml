@@ -1,0 +1,114 @@
+@model IEnumerable<IT15_FinalProj.Models.User>
+@{ Layout = "_Layout"; ViewData["Title"] = "User Management"; }
+
+<div class="page-header">
+  <h2><i class="fas fa-users"></i> User Management</h2>
+  <a asp-action="Create" class="btn btn-primary"><i class="fas fa-user-plus"></i> Add User</a>
+</div>
+
+<!-- User Statistics -->
+<div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+  <div class="stat-card cyan">
+    <div class="stat-icon cyan"><i class="fas fa-users"></i></div>
+    <div>
+      <div class="stat-value">@Model.Count()</div>
+      <div class="stat-label">Total Users</div>
+    </div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-icon green"><i class="fas fa-user-check"></i></div>
+    <div>
+      <div class="stat-value">@Model.Count(u => u.Status == "Active")</div>
+      <div class="stat-label">Active Users</div>
+    </div>
+  </div>
+  <div class="stat-card red">
+    <div class="stat-icon red"><i class="fas fa-user-slash"></i></div>
+    <div>
+      <div class="stat-value">@Model.Count(u => u.Status == "Inactive")</div>
+      <div class="stat-label">Inactive Users</div>
+    </div>
+  </div>
+</div>
+
+<!-- Users Table -->
+<div class="card">
+  <div class="card-header">
+    <h3><i class="fas fa-table"></i> All Users</h3>
+    <input type="text" id="searchInput" placeholder="Search users..." class="form-control" style="max-width:300px;" onkeyup="searchTable()" />
+  </div>
+  <div class="table-wrapper">
+    <table id="usersTable">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (!Model.Any())
+        {
+          <tr><td colspan="7"><div class="empty-state"><i class="fas fa-users"></i><p>No users found</p></div></td></tr>
+        }
+        @foreach (var user in Model.OrderByDescending(u => u.UserId))
+        {
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="user-avatar" style="width:32px;height:32px;font-size:13px;">@user.FirstName[0].ToString().ToUpper()</div>
+                <strong>@user.FullName</strong>
+              </div>
+            </td>
+            <td>@user.UserName</td>
+            <td>@user.Email</td>
+            <td><span class="badge badge-secondary">@user.Role?.RoleName</span></td>
+            <td>
+              <span class="badge @(user.Status == "Active" ? "badge-success" : "badge-danger")">
+                @user.Status
+              </span>
+            </td>
+            <td>@user.CreatedAt.ToString("MMM dd, yyyy")</td>
+            <td>
+              <div class="action-buttons">
+                <a asp-action="Details" asp-route-id="@user.UserId" class="btn-icon" title="Details"><i class="fas fa-eye"></i></a>
+                <a asp-action="Edit" asp-route-id="@user.UserId" class="btn-icon" title="Edit"><i class="fas fa-edit"></i></a>
+                <a asp-action="Delete" asp-route-id="@user.UserId" class="btn-icon danger" title="Delete"><i class="fas fa-trash"></i></a>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+@section Scripts {
+<script>
+function searchTable() {
+  const input = document.getElementById('searchInput');
+  const filter = input.value.toUpperCase();
+  const table = document.getElementById('usersTable');
+  const tr = table.getElementsByTagName('tr');
+
+  for (let i = 1; i < tr.length; i++) {
+    const td = tr[i].getElementsByTagName('td');
+    let found = false;
+    for (let j = 0; j < td.length; j++) {
+      if (td[j]) {
+        const txtValue = td[j].textContent || td[j].innerText;
+        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+          found = true;
+          break;
+        }
+      }
+    }
+    tr[i].style.display = found ? '' : 'none';
+  }
+}
+</script>
+}

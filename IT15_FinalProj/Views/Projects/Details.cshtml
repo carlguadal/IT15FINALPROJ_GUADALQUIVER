@@ -1,0 +1,99 @@
+@model IT15_FinalProj.Models.Project
+@{ Layout = "_Layout"; ViewData["Title"] = "Project Details"; }
+
+<div class="page-header">
+  <div>
+    <h2><i class="fas fa-diagram-project" style="color:var(--primary);margin-right:10px;"></i>@Model.ProjectName</h2>
+    <p>Project Details & Resources</p>
+  </div>
+  <div style="display:flex;gap:10px;">
+    <a asp-action="Edit" asp-route-id="@Model.ProjectId" class="btn btn-warning"><i class="fas fa-pen"></i> Edit</a>
+    <a asp-action="Index" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back</a>
+  </div>
+</div>
+
+<div class="detail-grid" style="margin-bottom:20px;">
+  <div class="card">
+    <div class="card-header"><h3>Project Info</h3></div>
+    <div class="card-body">
+      <div class="detail-item"><label>Project Name</label><span>@Model.ProjectName</span></div>
+      <div class="detail-item"><label>Description</label><span>@(Model.Description ?? "—")</span></div>
+      <div class="detail-item"><label>Manager</label><span>@(Model.ProjectManager?.FullName ?? "—")</span></div>
+      <div class="detail-item"><label>Status</label>
+        <span class="badge @(Model.Status == "Completed" ? "badge-success" : Model.Status == "Ongoing" ? "badge-primary" : "badge-warning")">@Model.Status</span>
+      </div>
+      <div class="detail-item"><label>Start Date</label><span>@(Model.StartDate?.ToString("MMMM dd, yyyy") ?? "—")</span></div>
+      <div class="detail-item"><label>End Date</label><span>@(Model.EndDate?.ToString("MMMM dd, yyyy") ?? "—")</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Budget Summary</h3></div>
+    <div class="card-body">
+      @if (Model.BudgetDetails != null)
+      {
+        var bd = Model.BudgetDetails;
+        int pct = bd.TotalBudget > 0 ? (int)((bd.UsedBudget / bd.TotalBudget) * 100) : 0;
+        <div class="detail-item"><label>Total Budget</label><span>₱@bd.TotalBudget.ToString("N2")</span></div>
+        <div class="detail-item"><label>Used Budget</label><span>₱@bd.UsedBudget.ToString("N2")</span></div>
+        <div class="detail-item"><label>Remaining</label><span style="color:var(--success);">₱@bd.RemainingBudget.ToString("N2")</span></div>
+        <div class="progress-bar-wrap" style="margin-top:8px;">
+          <div class="progress-bar @(pct > 80 ? "red" : pct > 50 ? "yellow" : "green")" style="width:@pct%"></div>
+        </div>
+        <div style="text-align:right;font-size:11px;color:var(--text-muted);margin-top:4px;">@pct% utilized</div>
+      }
+      else { <p style="color:var(--text-muted);">No budget record found.</p> }
+    </div>
+  </div>
+</div>
+
+<!-- Tasks -->
+<div class="card" style="margin-bottom:20px;">
+  <div class="card-header">
+    <h3>Tasks (@Model.Tasks.Count)</h3>
+    <a asp-controller="Tasks" asp-action="Create" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Add Task</a>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead><tr><th>Title</th><th>Assigned To</th><th>Priority</th><th>Status</th><th>Due Date</th></tr></thead>
+      <tbody>
+        @foreach (var t in Model.Tasks)
+        {
+          <tr>
+            <td>@t.Title</td>
+            <td>—</td>
+            <td><span class="badge @(t.Priority == "High" ? "badge-danger" : t.Priority == "Medium" ? "badge-warning" : "badge-secondary")">@t.Priority</span></td>
+            <td><span class="badge @(t.Status == "Done" ? "badge-success" : t.Status == "In Progress" ? "badge-primary" : "badge-warning")">@t.Status</span></td>
+            <td>@(t.DueDate?.ToString("MMM dd, yyyy") ?? "—")</td>
+          </tr>
+        }
+        @if (!Model.Tasks.Any()) { <tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No tasks assigned.</td></tr> }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Resources -->
+<div class="card">
+  <div class="card-header">
+    <h3>Assigned Resources (@Model.ProjectResources.Count)</h3>
+    <a asp-controller="Resources" asp-action="Assign" class="btn btn-success btn-sm"><i class="fas fa-plus"></i> Assign Resource</a>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead><tr><th>Name</th><th>Skill Set</th><th>Availability</th><th>Assigned Date</th></tr></thead>
+      <tbody>
+        @foreach (var pr in Model.ProjectResources)
+        {
+          <tr>
+            <td>@(pr.Resource?.User?.FullName ?? "—")</td>
+            <td>@(pr.Resource?.SkillSet ?? "—")</td>
+            <td><span class="badge @(pr.Resource?.AvailabilityStatus == "Available" ? "badge-success" : "badge-danger")">@(pr.Resource?.AvailabilityStatus ?? "—")</span></td>
+            <td>@pr.AssignedDate.ToString("MMM dd, yyyy")</td>
+          </tr>
+        }
+        @if (!Model.ProjectResources.Any()) { <tr><td colspan="4" style="text-align:center;color:var(--text-muted);">No resources assigned.</td></tr> }
+      </tbody>
+    </table>
+  </div>
+</div>

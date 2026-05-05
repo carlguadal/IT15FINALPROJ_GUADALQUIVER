@@ -1,0 +1,215 @@
+@model IT15_FinalProj.Models.ViewModels.DashboardViewModel
+@{ Layout = "_Layout"; ViewData["Title"] = "Dashboard"; }
+
+<!-- Stats Grid -->
+<div class="stats-grid">
+  <div class="stat-card blue">
+    <div class="stat-icon blue"><i class="fas fa-diagram-project"></i></div>
+    <div>
+      <div class="stat-value">@Model.TotalProjects</div>
+      <div class="stat-label">Total Projects</div>
+    </div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-icon green"><i class="fas fa-list-check"></i></div>
+    <div>
+      <div class="stat-value">@Model.TotalTasks</div>
+      <div class="stat-label">Total Tasks</div>
+    </div>
+  </div>
+  <div class="stat-card cyan">
+    <div class="stat-icon cyan"><i class="fas fa-users"></i></div>
+    <div>
+      <div class="stat-value">@Model.TotalUsers</div>
+      <div class="stat-label">Team Members</div>
+    </div>
+  </div>
+  <div class="stat-card yellow">
+    <div class="stat-icon yellow"><i class="fas fa-coins"></i></div>
+    <div>
+      <div class="stat-value">₱@Model.TotalBudget.ToString("N0")</div>
+      <div class="stat-label">Total Budget</div>
+    </div>
+  </div>
+  <div class="stat-card purple">
+    <div class="stat-icon purple"><i class="fas fa-users-gear"></i></div>
+    <div>
+      <div class="stat-value">@Model.TotalResources</div>
+      <div class="stat-label">Resources</div>
+    </div>
+  </div>
+  <div class="stat-card red">
+    <div class="stat-icon red"><i class="fas fa-file-invoice-dollar"></i></div>
+    <div>
+      <div class="stat-value">₱@Model.TotalExpenses.ToString("N0")</div>
+      <div class="stat-label">Total Expenses</div>
+    </div>
+  </div>
+</div>
+
+<div class="dash-grid">
+  <!-- Left column -->
+  <div style="display:flex;flex-direction:column;gap:20px;">
+
+    <!-- Task Overview -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-chart-pie" style="color:var(--primary);margin-right:8px;"></i>Task Overview</h3>
+      </div>
+      <div class="card-body">
+        @{
+          int total = Model.TotalTasks == 0 ? 1 : Model.TotalTasks;
+          int donePct = (int)((Model.TasksDone * 100.0) / total);
+          int inpPct = (int)((Model.TasksInProgress * 100.0) / total);
+          int pendPct = (int)((Model.TasksPending * 100.0) / total);
+        }
+        <div style="margin-bottom:16px;">
+          <div class="budget-row"><span><i class="fas fa-circle" style="color:#10b981;margin-right:6px;font-size:10px;"></i>Done</span><span><strong>@Model.TasksDone</strong> (@donePct%)</span></div>
+          <div class="progress-bar-wrap"><div class="progress-bar green" style="width:@donePct%"></div></div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <div class="budget-row"><span><i class="fas fa-circle" style="color:#6366f1;margin-right:6px;font-size:10px;"></i>In Progress</span><span><strong>@Model.TasksInProgress</strong> (@inpPct%)</span></div>
+          <div class="progress-bar-wrap"><div class="progress-bar blue" style="width:@inpPct%"></div></div>
+        </div>
+        <div>
+          <div class="budget-row"><span><i class="fas fa-circle" style="color:#f59e0b;margin-right:6px;font-size:10px;"></i>Pending</span><span><strong>@Model.TasksPending</strong> (@pendPct%)</span></div>
+          <div class="progress-bar-wrap"><div class="progress-bar yellow" style="width:@pendPct%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Projects -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-diagram-project" style="color:var(--primary);margin-right:8px;"></i>Recent Projects</h3>
+        <a asp-controller="Projects" asp-action="Index" class="btn btn-outline btn-sm">View All</a>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Project</th><th>Manager</th><th>Status</th><th>Budget</th></tr></thead>
+          <tbody>
+            @if (!Model.RecentProjects.Any())
+            {
+              <tr><td colspan="4"><div class="empty-state"><i class="fas fa-folder-open"></i><p>No projects yet</p></div></td></tr>
+            }
+            @foreach (var p in Model.RecentProjects)
+            {
+              <tr>
+                <td><strong>@p.ProjectName</strong></td>
+                <td>@(p.ProjectManager?.FullName ?? "—")</td>
+                <td>
+                  <span class="badge @(p.Status == "Completed" ? "badge-success" : p.Status == "Ongoing" ? "badge-primary" : "badge-warning")">@p.Status</span>
+                </td>
+                <td>₱@p.Budget.ToString("N0")</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Tasks -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-list-check" style="color:var(--success);margin-right:8px;"></i>Recent Tasks</h3>
+        <a asp-controller="Tasks" asp-action="Index" class="btn btn-outline btn-sm">View All</a>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Task</th><th>Project</th><th>Priority</th><th>Status</th></tr></thead>
+          <tbody>
+            @if (!Model.RecentTasks.Any())
+            {
+              <tr><td colspan="4"><div class="empty-state"><i class="fas fa-tasks"></i><p>No tasks yet</p></div></td></tr>
+            }
+            @foreach (var t in Model.RecentTasks)
+            {
+              <tr>
+                <td><strong>@t.Title</strong></td>
+                <td>@(t.Project?.ProjectName ?? "—")</td>
+                <td><span class="badge @(t.Priority == "High" ? "badge-danger" : t.Priority == "Medium" ? "badge-warning" : "badge-secondary")">@t.Priority</span></td>
+                <td><span class="badge @(t.Status == "Done" ? "badge-success" : t.Status == "In Progress" ? "badge-primary" : "badge-warning")">@t.Status</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right column -->
+  <div style="display:flex;flex-direction:column;gap:20px;">
+
+    <!-- Project Status -->
+    <div class="card">
+      <div class="card-header"><h3><i class="fas fa-chart-donut" style="color:var(--warning);margin-right:8px;"></i>Project Status</h3></div>
+      <div class="card-body" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+        <div style="flex:1;min-width:120px;">
+          <div style="text-align:center;margin-bottom:12px;">
+            <span style="font-size:36px;font-weight:800;color:var(--primary);">@Model.ProjectsOngoing</span>
+            <div style="font-size:12px;color:var(--text-muted);">Ongoing</div>
+          </div>
+          <div style="text-align:center;">
+            <span style="font-size:36px;font-weight:800;color:var(--success);">@Model.ProjectsCompleted</span>
+            <div style="font-size:12px;color:var(--text-muted);">Completed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Budget Utilization -->
+    <div class="card">
+      <div class="card-header"><h3><i class="fas fa-coins" style="color:var(--warning);margin-right:8px;"></i>Budget Utilization</h3></div>
+      <div class="card-body">
+        @{
+          decimal budgetTotal = Model.TotalBudget == 0 ? 1 : Model.TotalBudget;
+          int usedPct = (int)((Model.TotalUsedBudget / budgetTotal) * 100);
+          usedPct = Math.Min(usedPct, 100);
+        }
+        <div class="budget-row"><span>Total Budget</span><span>₱@Model.TotalBudget.ToString("N0")</span></div>
+        <div class="budget-row"><span>Used</span><span>₱@Model.TotalUsedBudget.ToString("N0")</span></div>
+        <div class="budget-row"><span>Remaining</span><span>₱@((Model.TotalBudget - Model.TotalUsedBudget).ToString("N0"))</span></div>
+        <div class="progress-bar-wrap" style="margin-top:12px;">
+          <div class="progress-bar @(usedPct > 80 ? "red" : usedPct > 50 ? "yellow" : "green")" style="width:@usedPct%"></div>
+        </div>
+        <div style="text-align:right;font-size:12px;color:var(--text-muted);margin-top:4px;">@usedPct% utilized</div>
+      </div>
+    </div>
+
+    <!-- Recent Users -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-users" style="color:var(--secondary);margin-right:8px;"></i>Recent Members</h3>
+        <a asp-controller="Users" asp-action="Index" class="btn btn-outline btn-sm">View All</a>
+      </div>
+      <div class="card-body" style="padding:12px 16px;">
+        @foreach (var u in Model.RecentUsers)
+        {
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
+            <div class="user-avatar" style="width:32px;height:32px;font-size:13px;">@u.FirstName[0].ToString().ToUpper()</div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:600;">@u.FullName</div>
+              <div style="font-size:11px;color:var(--text-muted);">@(u.Role?.RoleName ?? "—")</div>
+            </div>
+            <span class="badge @(u.Status == "Active" ? "badge-success" : "badge-danger")">@u.Status</span>
+          </div>
+        }
+        @if (!Model.RecentUsers.Any())
+        {
+          <div class="empty-state"><i class="fas fa-users"></i><p>No users yet</p></div>
+        }
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card">
+      <div class="card-header"><h3><i class="fas fa-bolt" style="color:var(--warning);margin-right:8px;"></i>Quick Actions</h3></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+        <a asp-controller="Projects" asp-action="Create" class="btn btn-primary"><i class="fas fa-plus"></i> New Project</a>
+        <a asp-controller="Tasks" asp-action="Create" class="btn btn-success"><i class="fas fa-plus"></i> New Task</a>
+        <a asp-controller="TimeLogs" asp-action="Create" class="btn btn-outline"><i class="fas fa-clock"></i> Log Time</a>
+        <a asp-controller="Budgets" asp-action="AddExpense" class="btn btn-outline"><i class="fas fa-receipt"></i> Add Expense</a>
+      </div>
+    </div>
+  </div>
+</div>

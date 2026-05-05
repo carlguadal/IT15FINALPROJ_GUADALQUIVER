@@ -1,0 +1,134 @@
+@model IEnumerable<IT15_FinalProj.Models.Budget>
+@{ Layout = "_Layout"; ViewData["Title"] = "Budget Monitoring"; }
+
+<div class="page-header">
+  <h2><i class="fas fa-coins"></i> Budget Monitoring</h2>
+  <div class="page-actions">
+    <a asp-action="AddExpense" class="btn btn-outline"><i class="fas fa-receipt"></i> Add Expense</a>
+    <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus"></i> Create Budget</a>
+  </div>
+</div>
+
+<!-- Budget Summary Cards -->
+<div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+  <div class="stat-card yellow">
+    <div class="stat-icon yellow"><i class="fas fa-wallet"></i></div>
+    <div>
+      <div class="stat-value">₱@(Model.Sum(b => b.TotalBudget).ToString("N0"))</div>
+      <div class="stat-label">Total Budget</div>
+    </div>
+  </div>
+  <div class="stat-card red">
+    <div class="stat-icon red"><i class="fas fa-arrow-trend-down"></i></div>
+    <div>
+      <div class="stat-value">₱@(Model.Sum(b => b.UsedBudget).ToString("N0"))</div>
+      <div class="stat-label">Used Budget</div>
+    </div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-icon green"><i class="fas fa-piggy-bank"></i></div>
+    <div>
+      <div class="stat-value">₱@(Model.Sum(b => b.RemainingBudget).ToString("N0"))</div>
+      <div class="stat-label">Remaining Budget</div>
+    </div>
+  </div>
+  <div class="stat-card purple">
+    <div class="stat-icon purple"><i class="fas fa-file-invoice-dollar"></i></div>
+    <div>
+      @{
+        var totalExpenses = (ViewBag.Expenses as IEnumerable<IT15_FinalProj.Models.Expense>)?.Sum(e => e.Amount) ?? 0m;
+      }
+      <div class="stat-value">₱@(totalExpenses.ToString("N0"))</div>
+      <div class="stat-label">Total Expenses</div>
+    </div>
+  </div>
+</div>
+
+<!-- Budget Table -->
+<div class="card">
+  <div class="card-header">
+    <h3><i class="fas fa-table"></i> Budget Records</h3>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Project</th>
+          <th>Total Budget</th>
+          <th>Used Budget</th>
+          <th>Remaining</th>
+          <th>Utilization</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (!Model.Any())
+        {
+          <tr><td colspan="6"><div class="empty-state"><i class="fas fa-coins"></i><p>No budget records yet</p><a asp-action="Create" class="btn btn-primary btn-sm">Create First Budget</a></div></td></tr>
+        }
+        @foreach (var item in Model)
+        {
+          var pct = item.TotalBudget > 0 ? (int)((item.UsedBudget / item.TotalBudget) * 100) : 0;
+          <tr>
+            <td><strong>@item.Project?.ProjectName</strong></td>
+            <td>₱@item.TotalBudget.ToString("N2")</td>
+            <td>₱@item.UsedBudget.ToString("N2")</td>
+            <td>₱@item.RemainingBudget.ToString("N2")</td>
+            <td>
+              <div class="progress-bar-wrap" style="width:120px;">
+                <div class="progress-bar @(pct > 80 ? "red" : pct > 50 ? "yellow" : "green")" style="width:@pct%"></div>
+              </div>
+              <span style="font-size:11px;color:var(--text-muted);">@pct%</span>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <a asp-action="Edit" asp-route-id="@item.BudgetId" class="btn-icon" title="Edit"><i class="fas fa-edit"></i></a>
+                <a asp-action="Delete" asp-route-id="@item.BudgetId" class="btn-icon danger" title="Delete"><i class="fas fa-trash"></i></a>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Recent Expenses -->
+<div class="card" style="margin-top:20px;">
+  <div class="card-header">
+    <h3><i class="fas fa-receipt"></i> Recent Expenses</h3>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Project</th>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        @{
+          var expenses = ViewBag.Expenses as IEnumerable<IT15_FinalProj.Models.Expense>;
+        }
+        @if (expenses == null || !expenses.Any())
+        {
+          <tr><td colspan="4"><div class="empty-state"><i class="fas fa-receipt"></i><p>No expenses recorded yet</p></div></td></tr>
+        }
+        else
+        {
+          @foreach (var exp in expenses.OrderByDescending(e => e.Date).Take(10))
+          {
+            <tr>
+              <td><strong>@exp.Project?.ProjectName</strong></td>
+              <td>@exp.Description</td>
+              <td>₱@exp.Amount.ToString("N2")</td>
+              <td>@exp.Date.ToString("MMM dd, yyyy")</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

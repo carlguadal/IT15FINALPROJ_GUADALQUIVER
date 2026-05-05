@@ -1,0 +1,48 @@
+@model IT15_FinalProj.Models.ViewModels.DashboardViewModel
+@{ Layout = "_Layout"; ViewData["Title"] = "System Admin Dashboard"; }
+
+<div class="page-header">
+  <h2><i class="fas fa-user-shield"></i> System Admin Dashboard</h2>
+  <span class="badge badge-primary" style="font-size:14px;"><i class="fas fa-database"></i> DB & System Management</span>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card blue">
+    <div class="stat-icon blue"><i class="fas fa-diagram-project"></i></div>
+    <div>
+      <div class="stat-value">@Model.TotalProjects</div>
+      <div class="stat-label">Total Projects</div>
+    </div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-icon green"><i class="fas fa-list-check"></i></div>
+    <div>
+      <div class="stat-value">@Model.TotalTasks</div>
+      <div class="stat-label">Total Tasks</div>
+    </div>
+  </div>
+  <div class="stat-card cyan">
+    <div class="stat-icon cyan"><i class="fas fa-users"></i></div>
+    <div>
+      <div class="stat-value">@Model.TotalUsers</div>
+      <div class="stat-label">Team Members</div>
+    </div>
+  </div>
+  <div class="stat-card purple">
+    <div class="stat-icon purple"><i class="fas fa-users-gear"></i></div>
+    <div>
+      <div class="stat-value">@Model.TotalResources</div>
+      <div class="stat-label">Resources</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><h3><i class="fas fa-bolt"></i> Quick Actions</h3></div>
+  <div class="card-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;">
+    <a asp-controller="Users" asp-action="Index" class="btn btn-primary"><i class="fas fa-users"></i> Manage Users</a>
+    <a asp-controller="Archives" asp-action="Index" class="btn btn-outline"><i class="fas fa-archive"></i> View Archives</a>
+    <a asp-controller="AuditLogs" asp-action="Index" class="btn btn-outline"><i class="fas fa-clipboard-list"></i> Audit Logs</a>
+    <a asp-controller="Projects" asp-action="Index" class="btn btn-outline"><i class="fas fa-diagram-project"></i> View Projects</a>
+  </div>
+</div>

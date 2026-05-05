@@ -1,0 +1,18 @@
+@model IT15_FinalProj.Models.TimeLog
+@{ Layout = "_Layout"; ViewData["Title"] = "Delete Time Log"; }
+<div class="page-header"><h2><i class="fas fa-trash" style="color:var(--danger);margin-right:10px;"></i>Delete Time Log</h2></div>
+<div class="card" style="max-width:480px;">
+  <div class="card-header"><h3 style="color:var(--danger);">Confirm Deletion</h3></div>
+  <div class="card-body">
+    <div class="detail-item"><label>User</label><span>@(Model.User?.FullName ?? "—")</span></div>
+    <div class="detail-item"><label>Task</label><span>@(Model.Task?.Title ?? "—")</span></div>
+    <div class="detail-item"><label>Hours</label><span>@Model.HoursWorked hrs</span></div>
+    <div class="detail-item"><label>Date</label><span>@Model.LogDate.ToString("MMMM dd, yyyy")</span></div>
+    <form asp-action="Delete" method="post" style="display:flex;gap:12px;margin-top:20px;">
+      @Html.AntiForgeryToken()
+      <input type="hidden" asp-for="TimeLogId" />
+      <button type="submit" class="btn btn-danger"><i class="fas fa-trash"></i> Yes, Delete</button>
+      <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>

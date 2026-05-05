@@ -1,0 +1,27 @@
+@model IT15_FinalProj.Models.ProjectResource
+@{ Layout = "_Layout"; ViewData["Title"] = "Assign Resource"; }
+<div class="page-header"><div><h2><i class="fas fa-link" style="color:var(--success);margin-right:10px;"></i>Assign Resource to Project</h2></div><a asp-action="Index" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back</a></div>
+<div class="card" style="max-width:540px;">
+  <div class="card-header"><h3>Assignment Details</h3></div>
+  <div class="card-body">
+    <form asp-action="Assign" method="post">
+      @Html.AntiForgeryToken()
+      <div class="form-group">
+        <label>Project</label>
+        <select asp-for="ProjectId" class="form-select" asp-items="ViewBag.Projects"><option value="">-- Select Project --</option></select>
+      </div>
+      <div class="form-group">
+        <label>Resource</label>
+        <select asp-for="ResourceId" class="form-select" asp-items="ViewBag.Resources"><option value="">-- Select Resource --</option></select>
+      </div>
+      <div class="form-group">
+        <label asp-for="AssignedDate"></label>
+        <input asp-for="AssignedDate" type="date" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+      </div>
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button type="submit" class="btn btn-success"><i class="fas fa-link"></i> Assign Resource</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

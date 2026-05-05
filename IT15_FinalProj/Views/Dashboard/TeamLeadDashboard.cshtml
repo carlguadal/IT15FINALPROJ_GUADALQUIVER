@@ -1,0 +1,95 @@
+@model IT15_FinalProj.Models.ViewModels.DashboardViewModel
+@{ Layout = "_Layout"; ViewData["Title"] = "Team Lead Dashboard"; }
+
+<div class="page-header">
+  <h2><i class="fas fa-user-tie"></i> Team Lead Dashboard</h2>
+  <span class="badge badge-success" style="font-size:14px;"><i class="fas fa-tasks"></i> Assigns Tasks & Monitors Team</span>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card green">
+    <div class="stat-icon green"><i class="fas fa-list-check"></i></div>
+    <div>
+      <div class="stat-value">@Model.TotalTasks</div>
+      <div class="stat-label">Total Tasks</div>
+    </div>
+  </div>
+  <div class="stat-card blue">
+    <div class="stat-icon blue"><i class="fas fa-check-circle"></i></div>
+    <div>
+      <div class="stat-value">@Model.TasksDone</div>
+      <div class="stat-label">Completed</div>
+    </div>
+  </div>
+  <div class="stat-card yellow">
+    <div class="stat-icon yellow"><i class="fas fa-spinner"></i></div>
+    <div>
+      <div class="stat-value">@Model.TasksInProgress</div>
+      <div class="stat-label">In Progress</div>
+    </div>
+  </div>
+  <div class="stat-card red">
+    <div class="stat-icon red"><i class="fas fa-clock"></i></div>
+    <div>
+      <div class="stat-value">@Model.TasksPending</div>
+      <div class="stat-label">Pending</div>
+    </div>
+  </div>
+</div>
+
+<div class="dash-grid">
+  <div class="card">
+    <div class="card-header">
+      <h3><i class="fas fa-list-check"></i> Recent Tasks</h3>
+      <a asp-controller="Tasks" asp-action="Create" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> New</a>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Task</th><th>Project</th><th>Assigned To</th><th>Status</th></tr></thead>
+        <tbody>
+          @if (!Model.RecentTasks.Any())
+          {
+            <tr><td colspan="4"><div class="empty-state"><i class="fas fa-tasks"></i><p>No tasks yet</p></div></td></tr>
+          }
+          @foreach (var t in Model.RecentTasks)
+          {
+            <tr>
+              <td><strong>@t.Title</strong></td>
+              <td>@(t.Project?.ProjectName ?? "—")</td>
+              <td>@(t.AssignedUser?.FullName ?? "—")</td>
+              <td><span class="badge @(t.Status == "Done" ? "badge-success" : t.Status == "In Progress" ? "badge-primary" : "badge-warning")">@t.Status</span></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div>
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-header"><h3><i class="fas fa-chart-pie"></i> Task Progress</h3></div>
+      <div class="card-body">
+        <div style="margin-bottom:16px;">
+          <div class="budget-row"><span><i class="fas fa-circle" style="color:#10b981;margin-right:6px;font-size:10px;"></i>Done</span><span><strong>@Model.TasksDone</strong></span></div>
+          <div class="progress-bar-wrap"><div class="progress-bar green" style="width:@((Model.TotalTasks == 0 ? 0 : (Model.TasksDone * 100 / Model.TotalTasks)))%"></div></div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <div class="budget-row"><span><i class="fas fa-circle" style="color:#6366f1;margin-right:6px;font-size:10px;"></i>In Progress</span><span><strong>@Model.TasksInProgress</strong></span></div>
+          <div class="progress-bar-wrap"><div class="progress-bar blue" style="width:@((Model.TotalTasks == 0 ? 0 : (Model.TasksInProgress * 100 / Model.TotalTasks)))%"></div></div>
+        </div>
+        <div>
+          <div class="budget-row"><span><i class="fas fa-circle" style="color:#f59e0b;margin-right:6px;font-size:10px;"></i>Pending</span><span><strong>@Model.TasksPending</strong></span></div>
+          <div class="progress-bar-wrap"><div class="progress-bar yellow" style="width:@((Model.TotalTasks == 0 ? 0 : (Model.TasksPending * 100 / Model.TotalTasks)))%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h3><i class="fas fa-bolt"></i> Quick Actions</h3></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+        <a asp-controller="Tasks" asp-action="Create" class="btn btn-primary"><i class="fas fa-plus"></i> Create Task</a>
+        <a asp-controller="Tasks" asp-action="Index" class="btn btn-outline"><i class="fas fa-list-check"></i> View All Tasks</a>
+      </div>
+    </div>
+  </div>
+</div>

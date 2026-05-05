@@ -1,0 +1,92 @@
+@model IT15_FinalProj.Models.ViewModels.RegisterViewModel
+@{ Layout = "_Layout"; ViewData["Title"] = "Register"; }
+
+<div class="auth-page">
+  <div class="auth-card fade-in" style="max-width:520px;">
+    <div class="auth-logo">
+      <img src="~/images/synchrono-logo.png" alt="SYNCHRONO Logo" class="auth-logo-img" />
+      <h1>Create Account</h1>
+      <p>Join SYNCHRONO PRMS</p>
+    </div>
+
+    <form asp-action="Register" method="post">
+      @Html.AntiForgeryToken()
+      <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label asp-for="FirstName">First Name</label>
+          <div class="input-icon">
+            <i class="fas fa-user"></i>
+            <input asp-for="FirstName" class="form-control" placeholder="Juan" />
+          </div>
+          <span asp-validation-for="FirstName" class="field-validation-error"></span>
+        </div>
+        <div class="form-group">
+          <label asp-for="LastName">Last Name</label>
+          <div class="input-icon">
+            <i class="fas fa-user"></i>
+            <input asp-for="LastName" class="form-control" placeholder="Dela Cruz" />
+          </div>
+          <span asp-validation-for="LastName" class="field-validation-error"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label asp-for="UserName">Username</label>
+          <div class="input-icon">
+            <i class="fas fa-at"></i>
+            <input asp-for="UserName" class="form-control" placeholder="jdelacruz" />
+          </div>
+          <span asp-validation-for="UserName" class="field-validation-error"></span>
+        </div>
+        <div class="form-group">
+          <label asp-for="Email">Email Address</label>
+          <div class="input-icon">
+            <i class="fas fa-envelope"></i>
+            <input asp-for="Email" class="form-control" placeholder="juan@email.com" />
+          </div>
+          <span asp-validation-for="Email" class="field-validation-error"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label asp-for="RoleId">Role</label>
+        <select asp-for="RoleId" class="form-select" asp-items="ViewBag.Roles">
+          <option value="">-- Select Role --</option>
+        </select>
+        <span asp-validation-for="RoleId" class="field-validation-error"></span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label asp-for="Password">Password</label>
+          <div class="input-icon">
+            <i class="fas fa-lock"></i>
+            <input asp-for="Password" class="form-control" placeholder="Min 6 characters" />
+          </div>
+          <span asp-validation-for="Password" class="field-validation-error"></span>
+        </div>
+        <div class="form-group">
+          <label asp-for="ConfirmPassword">Confirm Password</label>
+          <div class="input-icon">
+            <i class="fas fa-lock"></i>
+            <input asp-for="ConfirmPassword" class="form-control" placeholder="Re-enter password" />
+          </div>
+          <span asp-validation-for="ConfirmPassword" class="field-validation-error"></span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">
+        <i class="fas fa-user-plus"></i> Create Account
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a asp-controller="Auth" asp-action="Login">Sign in</a>
+    </div>
+  </div>
+</div>
+
+@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }

@@ -1,0 +1,40 @@
+@model IT15_FinalProj.Models.ViewModels.DashboardViewModel
+@{ Layout = "_Layout"; ViewData["Title"] = "Resource Manager Dashboard"; }
+
+<div class="page-header">
+  <h2><i class="fas fa-users-gear"></i> Resource Manager Dashboard</h2>
+  <span class="badge badge-info" style="font-size:14px;"><i class="fas fa-people-group"></i> Manages Team Resources</span>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card purple">
+    <div class="stat-icon purple"><i class="fas fa-users-gear"></i></div>
+    <div>
+      <div class="stat-value">@Model.TotalResources</div>
+      <div class="stat-label">Total Resources</div>
+    </div>
+  </div>
+  <div class="stat-card blue">
+    <div class="stat-icon blue"><i class="fas fa-diagram-project"></i></div>
+    <div>
+      <div class="stat-value">@Model.TotalProjects</div>
+      <div class="stat-label">Active Projects</div>
+    </div>
+  </div>
+  <div class="stat-card cyan">
+    <div class="stat-icon cyan"><i class="fas fa-users"></i></div>
+    <div>
+      <div class="stat-value">@Model.TotalUsers</div>
+      <div class="stat-label">Team Members</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><h3><i class="fas fa-bolt"></i> Quick Actions</h3></div>
+  <div class="card-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;">
+    <a asp-controller="Resources" asp-action="Index" class="btn btn-primary"><i class="fas fa-users-gear"></i> Manage Resources</a>
+    <a asp-controller="Resources" asp-action="Create" class="btn btn-success"><i class="fas fa-plus"></i> Add Resource</a>
+    <a asp-controller="Resources" asp-action="Assign" class="btn btn-outline"><i class="fas fa-link"></i> Assign to Project</a>
+  </div>
+</div>

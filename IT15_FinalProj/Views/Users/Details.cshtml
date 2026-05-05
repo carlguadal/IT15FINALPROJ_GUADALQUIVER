@@ -1,0 +1,177 @@
+@model IT15_FinalProj.Models.User
+@{ Layout = "_Layout"; ViewData["Title"] = "User Details"; }
+
+<div class="page-header">
+  <h2><i class="fas fa-user"></i> User Details</h2>
+  <div class="page-actions">
+    <a asp-action="Edit" asp-route-id="@Model.UserId" class="btn btn-primary"><i class="fas fa-edit"></i> Edit</a>
+    <a asp-action="Index" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to List</a>
+  </div>
+</div>
+
+<!-- User Profile Card -->
+<div class="card">
+  <div class="card-header">
+    <h3><i class="fas fa-id-card"></i> Profile Information</h3>
+    <span class="badge @(Model.Status == "Active" ? "badge-success" : "badge-danger")">@Model.Status</span>
+  </div>
+  <div class="card-body">
+    <div style="display:flex;align-items:start;gap:24px;margin-bottom:24px;">
+      <div class="user-avatar" style="width:80px;height:80px;font-size:32px;">@Model.FirstName[0].ToString().ToUpper()</div>
+      <div style="flex:1;">
+        <h2 style="margin:0 0 8px;font-size:24px;">@Model.FullName</h2>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;">
+          <span style="color:var(--text-muted);"><i class="fas fa-user"></i> @@@Model.UserName</span>
+          <span style="color:var(--text-muted);"><i class="fas fa-envelope"></i> @Model.Email</span>
+          <span style="color:var(--text-muted);"><i class="fas fa-calendar"></i> Joined @Model.CreatedAt.ToString("MMM dd, yyyy")</span>
+        </div>
+        <span class="badge badge-secondary" style="font-size:14px;"><i class="fas fa-shield-halved"></i> @Model.Role?.RoleName</span>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-item">
+        <span class="detail-label">User ID:</span>
+        <span class="detail-value">#@Model.UserId</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Role:</span>
+        <span class="detail-value">@Model.Role?.RoleName</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Status:</span>
+        <span class="detail-value">
+          <span class="badge @(Model.Status == "Active" ? "badge-success" : "badge-danger")">@Model.Status</span>
+        </span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Account Created:</span>
+        <span class="detail-value">@Model.CreatedAt.ToString("MMMM dd, yyyy")</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Activity Statistics -->
+<div class="stats-grid" style="margin-top:20px;">
+  <div class="stat-card blue">
+    <div class="stat-icon blue"><i class="fas fa-diagram-project"></i></div>
+    <div>
+      <div class="stat-value">@Model.Projects.Count</div>
+      <div class="stat-label">Projects Managed</div>
+    </div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-icon green"><i class="fas fa-tasks"></i></div>
+    <div>
+      <div class="stat-value">@Model.Tasks.Count</div>
+      <div class="stat-label">Tasks Assigned</div>
+    </div>
+  </div>
+  <div class="stat-card purple">
+    <div class="stat-icon purple"><i class="fas fa-clock"></i></div>
+    <div>
+      <div class="stat-value">@Model.TimeLogs.Sum(t => t.HoursWorked).ToString("N1")</div>
+      <div class="stat-label">Hours Logged</div>
+    </div>
+  </div>
+</div>
+
+<!-- Projects Managed -->
+@if (Model.Projects.Any())
+{
+  <div class="card" style="margin-top:20px;">
+    <div class="card-header">
+      <h3><i class="fas fa-diagram-project"></i> Projects Managed</h3>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Project Name</th>
+            <th>Budget</th>
+            <th>Status</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var project in Model.Projects)
+          {
+            <tr>
+              <td><strong>@project.ProjectName</strong></td>
+              <td>₱@project.Budget.ToString("N0")</td>
+              <td><span class="badge @(project.Status == "Completed" ? "badge-success" : project.Status == "Ongoing" ? "badge-primary" : "badge-warning")">@project.Status</span></td>
+              <td>@(project.StartDate?.ToString("MMM dd, yyyy") ?? "—")</td>
+              <td>@(project.EndDate?.ToString("MMM dd, yyyy") ?? "—")</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}
+
+<!-- Tasks Assigned -->
+@if (Model.Tasks.Any())
+{
+  <div class="card" style="margin-top:20px;">
+    <div class="card-header">
+      <h3><i class="fas fa-tasks"></i> Assigned Tasks</h3>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Task Title</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Due Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var task in Model.Tasks.OrderByDescending(t => t.TaskId).Take(10))
+          {
+            <tr>
+              <td><strong>@task.Title</strong></td>
+              <td><span class="badge @(task.Priority == "High" ? "badge-danger" : task.Priority == "Medium" ? "badge-warning" : "badge-secondary")">@task.Priority</span></td>
+              <td><span class="badge @(task.Status == "Done" ? "badge-success" : task.Status == "In Progress" ? "badge-primary" : "badge-warning")">@task.Status</span></td>
+              <td>@(task.DueDate?.ToString("MMM dd, yyyy") ?? "—")</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}
+
+<!-- Time Logs -->
+@if (Model.TimeLogs.Any())
+{
+  <div class="card" style="margin-top:20px;">
+    <div class="card-header">
+      <h3><i class="fas fa-clock"></i> Recent Time Logs</h3>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Hours Worked</th>
+            <th>Log Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var log in Model.TimeLogs.OrderByDescending(t => t.LogDate).Take(10))
+          {
+            <tr>
+              <td><strong>@log.Task?.Title</strong></td>
+              <td>@log.HoursWorked.ToString("N1") hrs</td>
+              <td>@log.LogDate.ToString("MMM dd, yyyy")</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

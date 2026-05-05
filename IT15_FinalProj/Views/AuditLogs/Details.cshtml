@@ -1,0 +1,88 @@
+@model IT15_FinalProj.Models.AuditLog
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Audit Log Details";
+}
+
+<div class="page-header">
+    <div>
+        <h2><i class="fas fa-clipboard-list" style="color:var(--primary);margin-right:10px;"></i>Audit Log Details</h2>
+        <p>Detailed information about this activity</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Logs</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3>Log #@Model.AuditLogId</h3>
+        <span class="badge @(Model.Action == "Create" ? "badge-success" : 
+                             Model.Action == "Update" ? "badge-primary" : 
+                             Model.Action == "Delete" || Model.Action == "Archive" ? "badge-danger" : 
+                             Model.Action == "Restore" ? "badge-info" : "badge-secondary")">
+            @Model.Action
+        </span>
+    </div>
+    <div style="padding:25px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+            <!-- Basic Info -->
+            <div>
+                <h4 style="margin-bottom:15px;color:var(--primary);">Basic Information</h4>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                    <div>
+                        <strong>Timestamp:</strong><br/>
+                        @Model.Timestamp.ToString("MMMM dd, yyyy hh:mm:ss tt")
+                    </div>
+                    <div>
+                        <strong>User:</strong><br/>
+                        @(Model.User?.FullName ?? "System") (@(Model.User?.UserName ?? "system"))
+                    </div>
+                    <div>
+                        <strong>IP Address:</strong><br/>
+                        @(Model.IpAddress ?? "Not recorded")
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entity Info -->
+            <div>
+                <h4 style="margin-bottom:15px;color:var(--primary);">Entity Information</h4>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                    <div>
+                        <strong>Entity Type:</strong><br/>
+                        @Model.EntityType
+                    </div>
+                    <div>
+                        <strong>Entity ID:</strong><br/>
+                        @(Model.EntityId?.ToString() ?? "N/A")
+                    </div>
+                    <div>
+                        <strong>Entity Name:</strong><br/>
+                        @(Model.EntityName ?? "N/A")
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Old Values -->
+        @if (!string.IsNullOrEmpty(Model.OldValues))
+        {
+            <div style="margin-top:25px;">
+                <h4 style="margin-bottom:15px;color:var(--danger);">Old Values</h4>
+                <div style="background:var(--bg-secondary);padding:15px;border-radius:8px;border-left:4px solid var(--danger);">
+                    <pre style="margin:0;white-space:pre-wrap;word-wrap:break-word;font-family:monospace;font-size:13px;">@Model.OldValues</pre>
+                </div>
+            </div>
+        }
+
+        <!-- New Values -->
+        @if (!string.IsNullOrEmpty(Model.NewValues))
+        {
+            <div style="margin-top:25px;">
+                <h4 style="margin-bottom:15px;color:var(--success);">New Values</h4>
+                <div style="background:var(--bg-secondary);padding:15px;border-radius:8px;border-left:4px solid var(--success);">
+                    <pre style="margin:0;white-space:pre-wrap;word-wrap:break-word;font-family:monospace;font-size:13px;">@Model.NewValues</pre>
+                </div>
+            </div>
+        }
+    </div>
+</div>

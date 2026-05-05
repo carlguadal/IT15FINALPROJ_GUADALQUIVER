@@ -1,0 +1,67 @@
+@model IT15_FinalProj.Models.ViewModels.DashboardViewModel
+@{ Layout = "_Layout"; ViewData["Title"] = "Finance Officer Dashboard"; }
+
+<div class="page-header">
+  <h2><i class="fas fa-coins"></i> Finance Officer Dashboard</h2>
+  <span class="badge badge-warning" style="font-size:14px;"><i class="fas fa-file-invoice-dollar"></i> Budget & Expense Tracking</span>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card blue">
+    <div class="stat-icon blue"><i class="fas fa-diagram-project"></i></div>
+    <div>
+      <div class="stat-value">@Model.TotalProjects</div>
+      <div class="stat-label">Total Projects</div>
+    </div>
+  </div>
+  <div class="stat-card yellow">
+    <div class="stat-icon yellow"><i class="fas fa-coins"></i></div>
+    <div>
+      <div class="stat-value">₱@Model.TotalBudget.ToString("N0")</div>
+      <div class="stat-label">Total Budget</div>
+    </div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-icon green"><i class="fas fa-wallet"></i></div>
+    <div>
+      <div class="stat-value">₱@Model.TotalUsedBudget.ToString("N0")</div>
+      <div class="stat-label">Used Budget</div>
+    </div>
+  </div>
+  <div class="stat-card red">
+    <div class="stat-icon red"><i class="fas fa-file-invoice-dollar"></i></div>
+    <div>
+      <div class="stat-value">₱@Model.TotalExpenses.ToString("N0")</div>
+      <div class="stat-label">Total Expenses</div>
+    </div>
+  </div>
+</div>
+
+<div class="dash-grid">
+  <div class="card">
+    <div class="card-header"><h3><i class="fas fa-chart-line"></i> Budget Utilization</h3></div>
+    <div class="card-body">
+      @{
+        decimal budgetTotal = Model.TotalBudget == 0 ? 1 : Model.TotalBudget;
+        int usedPct = (int)((Model.TotalUsedBudget / budgetTotal) * 100);
+        usedPct = Math.Min(usedPct, 100);
+        decimal remaining = Model.TotalBudget - Model.TotalUsedBudget;
+      }
+      <div class="budget-row"><span>Total Budget</span><span>₱@Model.TotalBudget.ToString("N0")</span></div>
+      <div class="budget-row"><span>Used</span><span>₱@Model.TotalUsedBudget.ToString("N0")</span></div>
+      <div class="budget-row"><span>Remaining</span><span>₱@remaining.ToString("N0")</span></div>
+      <div class="progress-bar-wrap" style="margin-top:12px;">
+        <div class="progress-bar @(usedPct > 80 ? "red" : usedPct > 50 ? "yellow" : "green")" style="width:@usedPct%"></div>
+      </div>
+      <div style="text-align:right;font-size:12px;color:var(--text-muted);margin-top:4px;">@usedPct% utilized</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3><i class="fas fa-bolt"></i> Quick Actions</h3></div>
+    <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+      <a asp-controller="Budgets" asp-action="Index" class="btn btn-primary"><i class="fas fa-coins"></i> View Budgets</a>
+      <a asp-controller="Reports" asp-action="Index" class="btn btn-outline"><i class="fas fa-chart-bar"></i> Financial Reports</a>
+    </div>
+  </div>
+</div>

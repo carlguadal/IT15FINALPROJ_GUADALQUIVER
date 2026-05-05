@@ -1,0 +1,17 @@
+@model IT15_FinalProj.Models.Task
+@{ Layout = "_Layout"; ViewData["Title"] = "Delete Task"; }
+<div class="page-header"><h2><i class="fas fa-trash" style="color:var(--danger);margin-right:10px;"></i>Delete Task</h2></div>
+<div class="card" style="max-width:480px;">
+  <div class="card-header"><h3 style="color:var(--danger);">Confirm Deletion</h3></div>
+  <div class="card-body">
+    <p style="color:var(--text-muted);margin-bottom:16px;">Delete task <strong style="color:var(--text);">@Model.Title</strong>?</p>
+    <div class="detail-item"><label>Project</label><span>@(Model.Project?.ProjectName ?? "—")</span></div>
+    <div class="detail-item"><label>Assigned To</label><span>@(Model.AssignedUser?.FullName ?? "—")</span></div>
+    <form asp-action="Delete" method="post" style="display:flex;gap:12px;margin-top:20px;">
+      @Html.AntiForgeryToken()
+      <input type="hidden" asp-for="TaskId" />
+      <button type="submit" class="btn btn-danger"><i class="fas fa-trash"></i> Yes, Delete</button>
+      <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>

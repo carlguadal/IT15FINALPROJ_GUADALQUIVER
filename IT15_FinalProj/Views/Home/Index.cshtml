@@ -1,0 +1,479 @@
+﻿@{
+    ViewData["Title"] = "SYNCHRONO - Project & Resource Management System";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <meta name="description" content="SYNCHRONO - Streamline project planning, resource allocation, and team collaboration" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="~/images/synchrono-logo.png" alt="SYNCHRONO Logo" class="brand-logo-img" />
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#contact">Contact</a>
+                <a asp-controller="Auth" asp-action="Login" class="btn btn-primary">Sign In</a>
+            </div>
+            <button class="mobile-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span>Made for Modern Enterprises</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    Streamline Project Management,
+                    <span class="gradient-text">Maximize Team Productivity</span>
+                </h1>
+                
+                <p class="hero-description">
+                    Centralize project planning, optimize resource allocation, and track progress in real-time. 
+                    SYNCHRONO PRMS empowers your team to deliver projects on time and within budget.
+                </p>
+                
+                <div class="hero-cta">
+                    <a asp-controller="Auth" asp-action="Register" class="btn btn-primary btn-lg">
+                        <i class="fas fa-rocket"></i> Get Started Free
+                    </a>
+                    <a href="#features" class="btn btn-outline btn-lg">
+                        <i class="fas fa-play-circle"></i> Learn More
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <p>Designed for Project Managers • Team Leads • Resource Managers • Enterprises</p>
+                </div>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <div class="stat-icon blue"><i class="fas fa-diagram-project"></i></div>
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Projects Managed</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon green"><i class="fas fa-users"></i></div>
+                    <div class="stat-number">1,000+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon purple"><i class="fas fa-clock"></i></div>
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Hours Tracked</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Powerful Features of SYNCHRONO</h2>
+                <p>Everything you need to manage projects, resources, and teams effectively</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon blue">
+                        <i class="fas fa-diagram-project"></i>
+                    </div>
+                    <h3>Project Planning</h3>
+                    <p>Create and manage projects with detailed planning, milestones, and deliverables. Track progress from initiation to completion.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Project timelines & milestones</li>
+                        <li><i class="fas fa-check"></i> Budget allocation & tracking</li>
+                        <li><i class="fas fa-check"></i> Status monitoring</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon green">
+                        <i class="fas fa-list-check"></i>
+                    </div>
+                    <h3>Task & Progress Tracking</h3>
+                    <p>Assign tasks, set priorities, and monitor progress in real-time. Keep your team aligned and productive.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Task assignment & delegation</li>
+                        <li><i class="fas fa-check"></i> Priority management</li>
+                        <li><i class="fas fa-check"></i> Real-time progress updates</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon purple">
+                        <i class="fas fa-users-gear"></i>
+                    </div>
+                    <h3>Resource Management</h3>
+                    <p>Optimize resource allocation based on skills and availability. Ensure the right people work on the right tasks.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Skill-based assignment</li>
+                        <li><i class="fas fa-check"></i> Availability tracking</li>
+                        <li><i class="fas fa-check"></i> Workload balancing</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon cyan">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Time Tracking</h3>
+                    <p>Log work hours, track time spent on tasks, and generate accurate timesheets for billing and reporting.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Detailed time logs</li>
+                        <li><i class="fas fa-check"></i> Task-level tracking</li>
+                        <li><i class="fas fa-check"></i> Automated timesheets</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon yellow">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Budget Monitoring</h3>
+                    <p>Track project budgets, monitor expenses, and ensure projects stay within financial constraints.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Budget vs actual tracking</li>
+                        <li><i class="fas fa-check"></i> Expense management</li>
+                        <li><i class="fas fa-check"></i> Financial alerts</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon red">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Reports & Analytics</h3>
+                    <p>Generate comprehensive reports and gain insights into project performance, resource utilization, and team productivity.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Performance dashboards</li>
+                        <li><i class="fas fa-check"></i> Custom reports</li>
+                        <li><i class="fas fa-check"></i> Data-driven insights</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>About SYNCHRONO PRMS</h2>
+                <p>Built for Modern Teams and Enterprises</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-content">
+                    <h3>Our Mission</h3>
+                    <p>
+                        SYNCHRONO was created to address the challenges of modern project and resource management. 
+                        We understand the complexities of coordinating teams, managing resources, and delivering projects on time.
+                    </p>
+                    <p>
+                        Our platform combines powerful project planning tools with intelligent resource allocation, 
+                        real-time tracking, and comprehensive analytics to help organizations achieve their goals efficiently.
+                    </p>
+
+                    <div class="about-stat">
+                        <div class="stat-number gradient-text">1,000+</div>
+                        <div class="stat-label">Organizations Trust SYNCHRONO</div>
+                    </div>
+                </div>
+
+                <div class="about-features">
+                    <h3>Why Choose SYNCHRONO</h3>
+                    <div class="why-grid">
+                        <div class="why-item">
+                            <div class="why-icon blue"><i class="fas fa-bolt"></i></div>
+                            <div>
+                                <h4>Intuitive Interface</h4>
+                                <p>Clean, modern design that's easy to learn and use</p>
+                            </div>
+                        </div>
+                        <div class="why-item">
+                            <div class="why-icon green"><i class="fas fa-shield-halved"></i></div>
+                            <div>
+                                <h4>Role-Based Access</h4>
+                                <p>Secure permissions for different user roles</p>
+                            </div>
+                        </div>
+                        <div class="why-item">
+                            <div class="why-icon purple"><i class="fas fa-headset"></i></div>
+                            <div>
+                                <h4>24/7 Support</h4>
+                                <p>Dedicated support team ready to help</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Simple Pricing for Every Team</h2>
+                <p>Choose the plan that fits your organization's needs</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Free Trial -->
+                <div class="pricing-card">
+                    <div class="pricing-badge">Free Trial</div>
+                    <h3>Starter</h3>
+                    <p class="pricing-desc">Explore SYNCHRONO risk-free</p>
+                    <div class="pricing-price">
+                        <span class="price-number">14</span>
+                        <span class="price-period">days free</span>
+                    </div>
+                    <p class="pricing-note">No credit card required</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Up to 5 Users</li>
+                        <li><i class="fas fa-check"></i> 3 Active Projects</li>
+                        <li><i class="fas fa-check"></i> Basic Features</li>
+                        <li><i class="fas fa-check"></i> Email Support</li>
+                    </ul>
+                    <a asp-controller="Auth" asp-action="Register" class="btn btn-outline btn-full">Start Free Trial</a>
+                </div>
+
+                <!-- Professional -->
+                <div class="pricing-card featured">
+                    <div class="pricing-badge popular">Most Popular</div>
+                    <h3>Professional</h3>
+                    <p class="pricing-desc">For growing teams</p>
+                    <div class="pricing-price">
+                        <span class="price-currency">₱</span>
+                        <span class="price-number">2,499</span>
+                        <span class="price-period">/month</span>
+                    </div>
+                    <p class="pricing-note">Billed annually at ₱29,988</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Up to 50 Users</li>
+                        <li><i class="fas fa-check"></i> Unlimited Projects</li>
+                        <li><i class="fas fa-check"></i> All Features</li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                        <li><i class="fas fa-check"></i> Advanced Analytics</li>
+                    </ul>
+                    <a asp-controller="Auth" asp-action="Register" class="btn btn-primary btn-full">Get Started</a>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="pricing-card">
+                    <div class="pricing-badge">Enterprise</div>
+                    <h3>Enterprise</h3>
+                    <p class="pricing-desc">For large organizations</p>
+                    <div class="pricing-price">
+                        <span class="price-number">Custom</span>
+                    </div>
+                    <p class="pricing-note">Tailored to your needs</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Unlimited Users</li>
+                        <li><i class="fas fa-check"></i> Unlimited Projects</li>
+                        <li><i class="fas fa-check"></i> Custom Integrations</li>
+                        <li><i class="fas fa-check"></i> Dedicated Support</li>
+                        <li><i class="fas fa-check"></i> SLA Guarantee</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline btn-full">Contact Sales</a>
+                </div>
+            </div>
+
+            <div class="pricing-note-bottom">
+                <p><i class="fas fa-info-circle"></i> Need more than 200 users? Contact us for custom enterprise pricing with dedicated account management.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get in Touch</h2>
+                <p>Have questions? We're here to help you get started with SYNCHRONO</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-form-wrapper">
+                    <h3>Send us a message</h3>
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control" placeholder="John Doe" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" class="form-control" placeholder="john@company.com" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Company</label>
+                            <input type="text" class="form-control" placeholder="Your Company" />
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea class="form-control" rows="4" placeholder="Tell us about your project needs..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon blue"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@synchrono.com</p>
+                            <p>sales@synchrono.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon green"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+1 (555) 123-4567</p>
+                            <p>Mon-Fri, 9am-6pm EST</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon purple"><i class="fas fa-location-dot"></i></div>
+                        <div>
+                            <h4>Office</h4>
+                            <p>123 Business Street</p>
+                            <p>New York, NY 10001</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-social">
+                        <h4>Follow Us</h4>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="contact-cta">
+                        <h4>Ready to get started?</h4>
+                        <p>Book a free demo to see how SYNCHRONO can transform your project management.</p>
+                        <a asp-controller="Auth" asp-action="Register" class="btn btn-primary">
+                            <i class="fas fa-rocket"></i> Start Free Trial
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <img src="~/images/synchrono-logo.png" alt="SYNCHRONO Logo" class="footer-logo-img" />
+                    </div>
+                    <p>Streamline project management and maximize team productivity with SYNCHRONO PRMS.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a asp-controller="Auth" asp-action="Register">Sign Up</a>
+                    <a asp-controller="Auth" asp-action="Login">Sign In</a>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <a href="#about">About Us</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Documentation</a>
+                    <a href="#">API Reference</a>
+                    <a href="#">Status</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 SYNCHRONO PRMS. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        // Contact form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
